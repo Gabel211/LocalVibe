@@ -1,0 +1,2655 @@
+<!DOCTYPE html>
+
+<html lang="ro">
+<head>
+<style>
+html,body{overflow-x:hidden!important;max-width:100%!important;}
+
+@media (max-width: 768px){
+  .filters-container, .filter-container {
+      margin-top: 20px !important;
+      margin-bottom: 24px !important;
+      padding: 16px !important;
+      border-radius: 20px !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+  }
+  .filters-container input[type="date"],
+  .filter-container input[type="date"]{
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 48px !important;
+      padding: 0 14px !important;
+      box-sizing: border-box !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      font-size: 14px !important;
+  }
+}
+
+</style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>LocalVibe</title>
+<style>
+html,body{overflow-x:hidden!important;max-width:100%!important;}
+
+    :root {
+      --lv-bg: #050816;
+      --lv-card: #111827;
+      --lv-accent: #6366f1;
+      --lv-accent-soft: rgba(99, 102, 241, 0.16);
+      --lv-text: #e5e7eb;
+      --lv-text-muted: #9ca3af;
+      --lv-success: #4ade80;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
+      --shadow-card: 0 12px 30px rgba(15, 23, 42, 0.7);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 45%, #000 100%);
+      color: var(--lv-text);
+      line-height: 1.5;
+    }
+
+    [hidden] { display: none !important; }
+
+    .lv-container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* HEADER */
+    .lv-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .lv-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.5rem;
+    }
+
+    .lv-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lv-logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: radial-gradient(circle at top left, #a855f7, #6366f1, #06b6d4);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: white;
+      box-shadow: 0 12px 25px rgba(79, 70, 229, 0.8);
+    }
+
+    .lv-logo-text {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 1.1rem;
+    }
+
+    .lv-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lv-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .lv-nav a {
+      color: var(--lv-text-muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .lv-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #6366f1, #ec4899);
+      transition: width 0.2s ease;
+    }
+
+    .lv-nav a:hover {
+      color: var(--lv-text);
+    }
+
+    .lv-nav a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO */
+    .lv-hero {
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .lv-hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .lv-hero-text h1 {
+      font-size: clamp(2.3rem, 4vw, 3.1rem);
+      margin: 0 0 1rem;
+      line-height: 1.1;
+    }
+
+    .lv-hero-text p {
+      margin: 0;
+      color: var(--lv-text-muted);
+      max-width: 30rem;
+    }
+
+    .lv-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.6rem;
+    }
+
+    .lv-btn {
+      border-radius: 999px;
+      padding: 0.6rem 1.25rem;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .lv-btn-primary {
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      color: white;
+      box-shadow: 0 14px 35px rgba(79, 70, 229, 0.6);
+    }
+
+    .lv-btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(79, 70, 229, 0.85);
+    }
+
+    .lv-btn-outline {
+      background: transparent;
+      color: var(--lv-text);
+      border-color: rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(10px);
+    }
+
+    .lv-btn-outline:hover {
+      background: rgba(15, 23, 42, 0.8);
+      border-color: rgba(148, 163, 184, 0.6);
+    }
+
+    .lv-hero-highlight {
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      background: radial-gradient(
+          circle at top left,
+          rgba(96, 165, 250, 0.18),
+          transparent 55%
+        ),
+        radial-gradient(
+          circle at bottom right,
+          rgba(224, 231, 255, 0.22),
+          transparent 55%
+        ),
+        linear-gradient(145deg, #020617, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-card);
+    }
+
+    .lv-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(129, 140, 248, 0.5);
+      color: #e5e7eb;
+      margin: 0 0 0.6rem;
+    }
+
+    .lv-hero-subtitle {
+      color: var(--lv-text-muted);
+      font-size: 0.9rem;
+      margin: 0 0 1rem;
+    }
+
+    /* SECTION */
+    .lv-section {
+      padding: 2.75rem 0;
+    }
+
+    .lv-section-alt {
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .lv-section-header {
+      margin-bottom: 1.4rem;
+    }
+
+    .lv-section-header h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.5rem;
+    }
+
+    .lv-section-header p {
+      margin: 0;
+      color: var(--lv-text-muted);
+    }
+
+    /* Filtre */
+    .lv-filters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: var(--radius-xl);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 1.75rem;
+    }
+
+    .lv-filter-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--lv-text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .lv-filter-group input,
+    .lv-filter-group select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(30, 64, 175, 0.8);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--lv-text);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .lv-filter-actions {
+      display: flex;
+      align-items: flex-end;
+    }
+
+    /* Lista de evenimente */
+    .lv-events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .lv-event-card {
+      background: radial-gradient(
+          circle at top,
+          rgba(96, 165, 250, 0.14),
+          transparent 55%
+        ),
+        radial-gradient(
+          circle at bottom,
+          rgba(79, 70, 229, 0.18),
+          transparent 55%
+        ),
+        #020617;
+      border-radius: 18px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 1rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      position: relative;
+    }
+
+    .lv-event-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      align-items: flex-start;
+    }
+
+    .lv-event-title {
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .lv-event-category {
+      font-size: 0.7rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--lv-text-muted);
+      white-space: nowrap;
+      margin-top: 1.2rem;
+    }
+
+    .lv-event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      color: var(--lv-text-muted);
+    }
+
+    .lv-event-description {
+      font-size: 0.86rem;
+      color: var(--lv-text-muted);
+      margin: 0.2rem 0 0.3rem;
+    }
+
+    .lv-event-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 0.45rem;
+      border-top: 1px solid rgba(31, 41, 55, 0.8);
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .lv-price { font-size: 0.85rem; }
+    .lv-price span { font-weight: 600; }
+    .lv-price--free span { color: var(--lv-success); }
+
+    .lv-price-wrapper{
+      display:flex;
+      flex-direction:column;
+      gap:0.15rem;
+    }
+
+    .lv-seats{
+      font-size:0.78rem;
+      color:var(--lv-text-muted);
+    }
+
+    .lv-card-actions {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .lv-badge-featured {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.7rem;
+      font-size: 0.7rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.7);
+      color: #facc15;
+    }
+
+    /* INIMA FAVORITE – JOS, LÂNGĂ BUTOANE */
+    .favorite-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .favorite-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: rgba(248, 250, 252, 0.6);
+      transition: 0.2s ease;
+    }
+
+    .favorite-btn.active svg {
+      fill: #ff2f7d;
+      transform: scale(1.1);
+    }
+
+    .lv-no-results {
+      margin-top: 1.5rem;
+      text-align: center;
+      color: var(--lv-text-muted);
+    }
+
+    /* Organizatori */
+    .lv-organizers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .organizer-card {
+      background: var(--lv-card);
+      padding: 1rem;
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* AI Assistant */
+    #aiToggle {
+      width: 52px;
+      height: 52px;
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 45px rgba(79, 70, 229, 0.7);
+      z-index: 160;
+      font-size: 1.2rem;
+    }
+
+    #aiAssistant {
+      width: 320px;
+      height: 460px;
+      background: var(--lv-card);
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      border-radius: 24px;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      z-index: 150;
+    }
+
+    #aiAssistant.open { display: flex; }
+
+    #aiAssistantMessages {
+      flex: 1;
+      padding: 0.9rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .ai-msg {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.55rem 0.75rem;
+      border-radius: 14px;
+      max-width: 85%;
+      font-size: 0.85rem;
+    }
+
+    .ai-msg.user {
+      background: var(--lv-accent-soft);
+      align-self: flex-end;
+    }
+
+    #aiAssistantInput {
+      display: flex;
+      padding: 0.7rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.35);
+      gap: 0.5rem;
+    }
+
+    #aiInputField {
+      flex: 1;
+      padding: 0.5rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--lv-text);
+    }
+
+    #aiSendBtn {
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      background: var(--lv-accent);
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    /* Details panel */
+    #detailsPanel {
+      position: fixed;
+      right: -480px;
+      top: 0;
+      width: 480px;
+      height: 100vh;
+      background: var(--lv-card);
+      border-left: 1px solid rgba(148, 163, 184, 0.4);
+      z-index: 200;
+      transition: right 0.33s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -6px 0 22px rgba(0, 0, 0, 0.48);
+      padding: 1.2rem 1.4rem;
+      overflow-y: auto;
+    }
+
+    #detailsPanel.open { right: 0; }
+
+    #detailsPanelClose {
+      margin-left: auto;
+      cursor: pointer;
+      font-size: 1.6rem;
+      color: var(--lv-text-muted);
+      border: none;
+      background: transparent;
+    }
+
+    #dpImage {
+      width: 100%;
+      border-radius: 18px;
+      max-height: 230px;
+      object-fit: cover;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    #dpMeta {
+      font-size: 0.9rem;
+      color: var(--lv-text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    #dpGallery {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      margin: 0.3rem 0 0.8rem;
+    }
+
+    #dpGallery img {
+      height: 80px;
+      width: 120px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    #dpReviews {
+      margin-top: 0.4rem;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .review-item {
+      padding: 0.6rem 0.7rem;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    #dpRatingStars svg {
+      width: 22px;
+      height: 22px;
+      fill: rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #dpRatingStars svg.active { fill: #facc15; }
+
+    #dpReviewInput {
+      width: 100%;
+      min-height: 90px;
+      padding: 0.6rem 0.75rem;
+      margin-top: 0.6rem;
+      border-radius: 14px;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--lv-text);
+      resize: vertical;
+    }
+
+    #ticketsModal,
+    #qrModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+    }
+
+    .lv-modal-box {
+      width: 420px;
+      background: var(--lv-card);
+      padding: 1.4rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      position: relative;
+    }
+
+    .lv-close {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.8rem;
+      border: none;
+      background: transparent;
+      color: var(--lv-text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    #notificationsWrapper {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      z-index: 500;
+    }
+
+    .lv-notification {
+      background: var(--lv-card);
+      padding: 0.7rem 1rem;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.85rem;
+    }
+
+    /* Contact + footer */
+    #contact p { color: var(--lv-text-muted); }
+
+    .lv-footer {
+      padding: 1.5rem 0 2rem;
+      border-top: 1px solid rgba(30, 64, 175, 0.7);
+      background: rgba(3, 7, 18, 0.95);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--lv-text-muted);
+    }
+
+    @media (max-width: 960px) {
+      .lv-hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .lv-events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .lv-organizers-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #detailsPanel {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .lv-events-grid,
+      .lv-organizers-grid {
+        grid-template-columns: 1fr;
+      }
+      .lv-filters {
+        grid-template-columns: 1fr;
+      }
+      .lv-header-inner {
+        padding-inline: 1rem;
+      }
+      .lv-nav { display: none; }
+    }
+  </style>
+<style>
+@media(max-width:600px){
+  .hero-title, .hero-subtitle, .weekend-title{
+    margin-left:20px!important;
+    text-align:left!important;
+  }
+}
+</style></head>
+<body>
+<header class="lv-header">
+<div class="lv-container lv-header-inner">
+<div class="lv-logo">
+<span class="lv-logo-icon">LV</span>
+<span class="lv-logo-text">LocalVibe</span>
+</div>
+<div class="lv-right">
+<nav class="lv-nav">
+<a href="#evenimente" id="navEvents">Evenimente</a>
+<a href="#favoritesSection" id="navFavorites">Favorite</a>
+<a href="#organizatori" id="navOrganizers">Organizatori</a>
+<a href="#contact" id="navContact">Contact</a>
+</nav>
+<button class="lv-btn lv-btn-outline" id="langToggle" type="button">EN</button>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero -->
+<section class="lv-hero">
+<div class="lv-container lv-hero-inner">
+<div class="lv-hero-text">
+<h1 id="heroTitle">Descoperă vibe-ul orașului tău</h1>
+<p id="heroSubtitle">
+            Concerte, teatru, expoziții, festivaluri și multe altele.
+            Tot ce se întâmplă în jurul tău, într-un singur loc.
+          </p>
+<div class="lv-hero-actions">
+<a class="lv-btn lv-btn-primary" href="#evenimente" id="heroButton">Vezi evenimentele</a>
+</div>
+</div>
+<div class="lv-hero-highlight">
+<p class="lv-hero-badge" id="heroBadge">Weekend Highlights</p>
+<p class="lv-hero-subtitle" id="heroHighlightSubtitle">
+  Vezi ce se întâmplă în acest weekend.
+</p>
+<div class="wh-marquee">
+<div class="wh-track">
+<!-- SET ORIGINAL -->
+<div class="wh-card" data-event-id="1">
+<div class="wh-title">🎶 Concert Symphonic Vibes</div>
+<div class="wh-loc">București — 21 Nov 2025</div>
+</div>
+<div class="wh-card" data-event-id="2">
+<div class="wh-title">😂 Stand-up Comedy Night</div>
+<div class="wh-loc">Cluj-Napoca — 22 Nov 2025</div>
+</div>
+<div class="wh-card" data-event-id="3">
+<div class="wh-title">🖼 Noaptea Galeriilor</div>
+<div class="wh-loc">București — 23 Nov 2025</div>
+</div>
+<!-- DUPLICATE -->
+<div class="wh-card" data-event-id="1">
+<div class="wh-title">🎶 Concert Symphonic Vibes</div>
+<div class="wh-loc">București — 21 Nov 2025</div>
+</div>
+<div class="wh-card" data-event-id="2">
+<div class="wh-title">😂 Stand-up Comedy Night</div>
+<div class="wh-loc">Cluj-Napoca — 22 Nov 2025</div>
+</div>
+<div class="wh-card" data-event-id="3">
+<div class="wh-title">🖼 Noaptea Galeriilor</div>
+<div class="wh-loc">București — 23 Nov 2025</div>
+</div>
+</div>
+</div>
+<style>
+html,body{overflow-x:hidden!important;max-width:100%!important;}
+
+/* Container slider */
+.wh-marquee {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 15px;
+  padding-top: 10px;   /* 🔥 protejează partea de sus */
+  padding-bottom: 10px;/* 🔥 protejează partea de jos */
+}
+
+/* Track */
+.wh-track {
+  display: flex;
+  gap: 22px;
+  width: max-content;
+  animation: slideLeft 12s linear infinite;
+}
+
+/* Card */
+.wh-card {
+  min-width: 260px;
+  padding: 18px 20px; /* 🔥 puțin mai mare, mai frumos */
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(129,140,248,0.7);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(129,140,248,0.2);
+  transition: 0.2s ease;
+}
+
+/* Hover – FĂRĂ să iasă din container */
+.wh-card:hover {
+  transform: scale(1.02); /* 🔥 doar mărire minimă, fără ridicare */
+  box-shadow: 0 0 20px rgba(160,170,255,0.45);
+  border-color: rgba(190,180,255,1);
+}
+
+/* Text */
+.wh-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.wh-loc {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-top: 6px;
+}
+
+/* Animație dreapta → stânga */
+@keyframes slideLeft {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+</style>
+</div>
+</div>
+<style>
+html,body{overflow-x:hidden!important;max-width:100%!important;}
+
+/* Container slider */
+.wh-marquee {
+  width: 100%;
+  overflow: hidden; /* 🔥 NU mai permite cardurilor să iasă afară */
+  margin-top: 15px;
+}
+
+/* Banda care se mișcă */
+.wh-track {
+  display: flex;
+  gap: 22px;
+  width: max-content;
+  animation: slideLeft 12s linear infinite;
+}
+
+/* Card */
+.wh-card {
+  min-width: 260px;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(129,140,248,0.7);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(129,140,248,0.35);
+  transition: 0.25s ease;
+}
+
+/* Hover — FĂRĂ să iasă din container */
+.wh-card:hover {
+  transform: scale(1.03); /* 🔥 scoatem translateY ca să NU mai iasă */
+  border-color: rgba(190,180,255,1);
+  box-shadow: 0 0 26px rgba(190,180,255,0.55);
+}
+
+/* Text */
+.wh-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.wh-loc {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-top: 5px;
+}
+
+/* Animație dreapta → stânga */
+@keyframes slideLeft {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+</style>
+<style>
+html,body{overflow-x:hidden!important;max-width:100%!important;}
+
+.wh-marquee {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.wh-track {
+  display: flex;
+  gap: 22px;
+  width: max-content;
+  animation: slideLeft 12s linear infinite;
+}
+
+.wh-card {
+  min-width: 260px;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(129,140,248,0.7);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(129,140,248,0.35);
+  transition: 0.25s ease;
+}
+
+.wh-card:hover {
+  transform: translateY(-3px) scale(1.05);
+  border-color: rgba(190,180,255,1);
+  box-shadow: 0 0 26px rgba(190,180,255,0.55);
+}
+
+.wh-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.wh-loc {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-top: 5px;
+}
+
+@keyframes slideLeft {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Mobile adjustments added */
+/* -----------------------------------------
+   CONTROL WEEKEND HIGHLIGHTS (DOAR PE TELEFON)
+   Modifici DOAR valorile de mai jos
+------------------------------------------*/
+/* ---------------------------
+   CONTROL WEEKEND HIGHLIGHTS (DOAR PE TELEFON)
+   MODIFICI DOAR VALORILE DE MAI JOS
+----------------------------*/
+
+@media (max-width: 600px) {
+
+  /* Variabile editabile */
+  :root {
+    --wh-scale: 0.85;
+    --wh-card-width: 210px;
+    --wh-card-padding: 10px;
+    --wh-title-size: 0.9rem;
+    --wh-loc-size: 0.8rem;
+  }
+
+  /* HERO */
+  #heroTitle { font-size: 1.6rem !important; }
+  #heroSubtitle { font-size: 0.8rem !important; }
+
+  /* Weekend Highlights container */
+  .lv-hero-highlight {
+    padding: 12px !important;
+    transform: scale(var(--wh-scale)) !important;
+    transform-origin: top left;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .lv-hero-badge {
+    font-size: 0.65rem !important;
+    padding: 2px 6px !important;
+  }
+
+  /* Carduri – doar pe telefon */
+  .wh-card {
+    width: var(--wh-card-width) !important;
+    min-width: var(--wh-card-width) !important;
+    max-width: 90vw !important;
+    padding: var(--wh-card-padding) !important;
+  }
+
+  .wh-title {
+    font-size: var(--wh-title-size) !important;
+  }
+
+  .wh-loc {
+    font-size: var(--wh-loc-size) !important;
+  }
+}
+</style>
+</section>
+<!-- Evenimente -->
+<section class="lv-section" id="evenimente">
+<div class="lv-container">
+<div class="lv-section-header">
+<h2 id="eventsTitle">Evenimente de cultură &amp; entertainment</h2>
+<p id="eventsSubtitle">Alege orașul, categoria sau caută ceva anume.</p>
+</div>
+<div class="lv-filters">
+<div class="lv-filter-group">
+<label for="searchInput" id="searchLabel">Căutare</label>
+<input id="searchInput" placeholder="Ex: concert, teatru, expoziție..." type="text"/>
+</div>
+<div class="lv-filter-group">
+<label for="cityFilter" id="cityLabel">Oraș</label>
+<select id="cityFilter">
+<option id="cityAllOption" value="">Toate orașele</option>
+<option value="București">București</option>
+<option value="Cluj-Napoca">Cluj-Napoca</option>
+<option value="Timișoara">Timișoara</option>
+<option value="Iași">Iași</option>
+<option value="Brașov">Brașov</option>
+<option value="Craiova">Craiova</option>
+<option value="Sibiu">Sibiu</option>
+<option value="Constanța">Constanța</option>
+<option value="Oradea">Oradea</option>
+<option value="Galați">Galați</option>
+</select>
+</div>
+<div class="lv-filter-group">
+<label for="categoryFilter" id="categoryLabel">Categorie</label>
+<select id="categoryFilter">
+<option id="catAllOption" value="">Toate</option>
+<option id="catConcertOption" value="Concert">Concerte</option>
+<option id="catTheatreOption" value="Teatru">Teatru</option>
+<option id="catExpoOption" value="Expoziție">Expoziții</option>
+<option id="catStandupOption" value="Stand-up">Stand-up</option>
+<option id="catFestivalOption" value="Festival">Festival</option>
+<option id="catWorkshopOption" value="Workshop">Workshop</option>
+</select>
+</div>
+<div class="lv-filter-group">
+<label for="dateFilter" id="dateLabel">Dată</label>
+<input id="dateFilter" type="date"/>
+</div>
+<div class="lv-filter-actions">
+<button class="lv-btn lv-btn-outline" id="clearFilters" type="button">
+              Resetează filtrele
+            </button>
+</div>
+</div>
+<div class="lv-events-grid" id="eventsList"></div>
+<p class="lv-no-results" hidden="" id="noResultsMsg">
+          Nu am găsit evenimente pentru filtrele alese.
+        </p>
+</div>
+</section>
+<!-- Favorite -->
+<section class="lv-section lv-section-alt" id="favoritesSection">
+<div class="lv-container">
+<div class="lv-section-header">
+<h2 id="favoritesTitle">Evenimente preferate</h2>
+<p id="favoritesSubtitle">Evenimentele pe care le-ai salvat cu inimioara.</p>
+</div>
+<div class="lv-events-grid" id="favoritesGrid"></div>
+</div>
+</section>
+<!-- Organizatori -->
+<section class="lv-section" id="organizatori">
+<div class="lv-container">
+<div class="lv-section-header">
+<h2 id="organizersTitle">Organizatori</h2>
+<p id="organizersSubtitle">Secțiune cu câțiva organizatori de evenimente.</p>
+</div>
+<div class="lv-organizers-grid" id="organizersGrid"></div>
+</div>
+</section>
+<!-- Contact -->
+<section class="lv-section lv-section-alt" id="contact">
+<div class="lv-container">
+<div class="lv-section-header">
+<h2 id="contactTitle">Contact</h2>
+<p id="contactSubtitle">Dacă ai idei sau vrei să listezi evenimente reale în LocalVibe.</p>
+</div>
+<p id="contactEmailLine">Email: <strong>contact@localvibe.ro</strong></p>
+<p id="contactDemoNote">
+</p>
+</div>
+</section>
+</main>
+<!-- Details panel -->
+<aside id="detailsPanel">
+<button id="detailsPanelClose">×</button>
+<img alt="Imagine eveniment" id="dpImage" src=""/>
+<h2 id="dpTitle"></h2>
+<p id="dpMeta"></p>
+<p id="dpDesc"></p>
+<div id="dpGallery"></div>
+<h4 id="dpReviewsTitle">Recenzii</h4>
+<div id="dpReviews"></div>
+<div style="margin-top:.7rem;">
+<strong id="dpRatingLabel">Rating:</strong>
+<div id="dpRatingStars" style="display:flex;gap:.3rem;margin-top:.3rem;"></div>
+</div>
+<textarea id="dpReviewInput" placeholder="Adaugă o recenzie…" rows="3"></textarea>
+<button class="lv-btn lv-btn-primary" id="dpAddReview" style="margin-top:.5rem;">Trimite recenzia</button>
+<h4 id="dpPriceTitle" style="margin-top:1rem;">Preț</h4>
+<p id="dpPrice"></p>
+<p id="dpSeats"></p>
+<button class="lv-btn lv-btn-primary" id="dpBuyTickets" style="margin-top:.5rem;">Cumpără bilete</button>
+</aside>
+<!-- Tickets modal -->
+<div id="ticketsModal">
+<div class="lv-modal-box">
+<button class="lv-close" id="ticketsClose">×</button>
+<h2 id="ticketsEventName"></h2>
+<p><span id="ticketPriceLabel">Preț bilet:</span> <strong id="ticketsEventPrice"></strong></p>
+<label for="ticketQty" id="ticketQtyLabel">Număr bilete</label>
+<input id="ticketQty" min="1" style="width:100%;margin:.4rem 0 1rem;" type="number" value="1"/>
+<p><span id="ticketTotalLabel">Total:</span> <strong id="ticketTotal"></strong></p>
+<button class="lv-btn lv-btn-primary" id="ticketsContinueBtn" style="width:100%;">Generează biletul (QR)</button>
+</div>
+</div>
+<!-- QR modal -->
+<div id="qrModal">
+<div class="lv-modal-box">
+<button class="lv-close" id="qrClose">×</button>
+<h2 id="qrEventTitle"></h2>
+<p id="qrEventInfo"></p>
+<div id="qrContainer"></div>
+</div>
+</div>
+<!-- AI assistant -->
+<button id="aiToggle">🤖</button>
+<div id="aiAssistant">
+<div id="aiAssistantMessages"></div>
+<div id="aiAssistantInput">
+<input id="aiInputField" placeholder="Întreabă-mă ceva..."/>
+<button id="aiSendBtn">Trimite</button>
+</div>
+</div>
+<!-- Notificări -->
+<div id="notificationsWrapper"></div>
+<!-- Footer -->
+<footer class="lv-footer">
+    © <span id="yearSpan"></span> LocalVibe. Toate drepturile rezervate.
+  </footer>
+<!-- QRCode JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+    /* ------------- EVENIMENTE CU RO + EN ------------- */
+    const eventsData = [
+      {
+        id: 1,
+        title: "Concert Symphonic Vibes",
+        titleEn: "Symphonic Vibes Concert",
+        city: "București",
+        location: "Ateneu Român",
+        date: "2025-11-21",
+        time: "19:30",
+        category: "Concert",
+        price: 120,
+        isFree: false,
+        featured: true,
+        capacity: 200,
+        tags: ["clasic", "live", "orchestră"],
+        shortDescription:
+          "O seară de muzică simfonică modernă, cu orchestră și invitați speciali.",
+        shortDescriptionEn:
+          "An evening of modern symphonic music with orchestra and special guests.",
+        longDescription:
+          "Un concert spectaculos cu orchestră completă, invitați internaționali și momente interactive cu publicul.",
+        longDescriptionEn:
+          "A spectacular concert with a full orchestra, international guests and interactive moments with the audience.",
+        imageUrl:
+          "https://images.pexels.com/photos/144428/pexels-photo-144428.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: [
+          "https://images.pexels.com/photos/144428/pexels-photo-144428.jpeg?auto=compress&cs=tinysrgb&w=1200",
+          "https://images.pexels.com/photos/164745/pexels-photo-164745.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        ]
+      },
+      {
+        id: 2,
+        title: "Stand-up Comedy Night",
+        titleEn: "Stand-up Comedy Night",
+        city: "Cluj-Napoca",
+        location: "Casa de Cultură a Studenților",
+        date: "2025-11-22",
+        time: "21:00",
+        category: "Stand-up",
+        price: 65,
+        isFree: false,
+        featured: true,
+        capacity: 250,
+        tags: ["comedy", "stand-up", "seară"],
+        shortDescription:
+          "Show de stand-up cu mai mulți comedianți cunoscuți.",
+        shortDescriptionEn:
+          "Stand-up show featuring several well-known comedians.",
+        longDescription:
+          "O seară de stand-up în care cei mai iubiți comedianți din țară urcă pe scenă pentru peste două ore de glume și improvizație.",
+        longDescriptionEn:
+          "An evening of stand-up where the most beloved comedians in the country take the stage for more than two hours of jokes and improvisation.",
+        imageUrl:
+          "https://images.pexels.com/photos/1555016/pexels-photo-1555016.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: [
+          "https://images.pexels.com/photos/1555016/pexels-photo-1555016.jpeg?auto=compress&cs=tinysrgb&w=1200",
+          "https://images.pexels.com/photos/713149/pexels-photo-713149.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        ]
+      },
+      {
+        id: 3,
+        title: "Noaptea Galeriilor de Artă",
+        titleEn: "Night of Art Galleries",
+        city: "București",
+        location: "Centrul vechi",
+        date: "2025-11-23",
+        time: "18:00",
+        category: "Expoziție",
+        price: 0,
+        isFree: true,
+        featured: false,
+        capacity: 500,
+        tags: ["artă", "expoziție", "galerie"],
+        shortDescription:
+          "Tur nocturn prin cele mai cunoscute galerii de artă contemporană.",
+        shortDescriptionEn:
+          "Night tour through the most famous contemporary art galleries.",
+        longDescription:
+          "Zeci de galerii de artă își deschid porțile până târziu în noapte. Poți descoperi artiști emergenți, instalații multimedia și performance-uri live.",
+        longDescriptionEn:
+          "Dozens of art galleries open their doors late into the night. Discover emerging artists, multimedia installations and live performances.",
+        imageUrl:
+          "https://images.pexels.com/photos/707581/pexels-photo-707581.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: [
+          "https://images.pexels.com/photos/707581/pexels-photo-707581.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        ]
+      },
+      {
+        id: 4,
+        title: "Street Food & Music Festival",
+        titleEn: "Street Food & Music Festival",
+        city: "Timișoara",
+        location: "Parcul Central",
+        date: "2025-07-10",
+        time: "16:00",
+        category: "Festival",
+        price: 0,
+        isFree: true,
+        featured: true,
+        capacity: 500,
+        tags: ["food", "muzică", "outdoor"],
+        shortDescription:
+          "Food trucks, scene live și zonă de relaxare în aer liber.",
+        shortDescriptionEn:
+          "Food trucks, live stages and chill outdoor areas.",
+        longDescription:
+          "Zeci de food trucks cu mâncare din toată lumea, scene cu trupe live și DJ, zonă de chill cu hamace și instalații luminoase.",
+        longDescriptionEn:
+          "Dozens of food trucks with cuisine from all over the world, stages with live bands and DJs, chill zones with hammocks and light installations.",
+        imageUrl:
+          "https://images.pexels.com/photos/1674046/pexels-photo-1674046.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 5,
+        title: "Teatru: Unchiul Vanea",
+        titleEn: "Theatre: Uncle Vanya",
+        city: "Iași",
+        location: "Teatrul Național",
+        date: "2025-06-25",
+        time: "19:00",
+        category: "Teatru",
+        price: 50,
+        isFree: false,
+        featured: false,
+        capacity: 180,
+        tags: ["teatru", "dramă", "clasic"],
+        shortDescription:
+          "Adaptare modernă după piesa lui Cehov, cu o distribuție de excepție.",
+        shortDescriptionEn:
+          "Modern adaptation of Chekhov's play with an outstanding cast.",
+        longDescription:
+          "O montare contemporană a piesei clasice ‘Unchiul Vanea’, care pune accentul pe dinamica de familie și pe dilemele morale ale personajelor.",
+        longDescriptionEn:
+          "A contemporary staging of the classic play 'Uncle Vanya', focused on family dynamics and the characters' moral dilemmas.",
+        imageUrl:
+          "https://images.pexels.com/photos/713149/pexels-photo-713149.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 6,
+        title: "Jazz Night în grădină",
+        titleEn: "Jazz Night in the Garden",
+        city: "București",
+        location: "Grădina Urbană",
+        date: "2025-06-20",
+        time: "20:30",
+        category: "Concert",
+        price: 0,
+        isFree: true,
+        featured: false,
+        capacity: 350,
+        tags: ["jazz", "live", "seară"],
+        shortDescription:
+          "Concert de jazz sub cerul liber, cu artiști locali.",
+        shortDescriptionEn:
+          "Open-air jazz concert with local artists.",
+        longDescription:
+          "Atmosferă relaxată, lumini calde și sunet de saxofon. Trupe locale cântă standarde de jazz și compoziții originale.",
+        longDescriptionEn:
+          "Relaxed atmosphere, warm lights and sax sounds. Local bands play jazz standards and original compositions.",
+        imageUrl:
+          "https://images.pexels.com/photos/164745/pexels-photo-164745.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 7,
+        title: "Festival de Film European",
+        titleEn: "European Film Festival",
+        city: "Brașov",
+        location: "Cinema Arta",
+        date: "2025-08-01",
+        time: "17:00",
+        category: "Festival",
+        price: 80,
+        isFree: false,
+        featured: true,
+        capacity: 300,
+        tags: ["film", "festival", "cinema"],
+        shortDescription:
+          "Proiecții de filme europene premiate, întâlniri cu regizori.",
+        shortDescriptionEn:
+          "Screenings of award-winning European films and talks with directors.",
+        longDescription:
+          "Proiecții speciale, avanpremiere, sesiuni Q&A cu regizori și actori, precum și ateliere dedicate tinerilor cineaști.",
+        longDescriptionEn:
+          "Special screenings, premieres, Q&A sessions with directors and actors, plus workshops for young filmmakers.",
+        imageUrl:
+          "https://images.pexels.com/photos/799137/pexels-photo-799137.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 8,
+        title: "Expoziție de fotografie urbană",
+        titleEn: "Urban Photography Exhibition",
+        city: "Cluj-Napoca",
+        location: "Muzeul de Artă",
+        date: "2025-07-02",
+        time: "11:00",
+        category: "Expoziție",
+        price: 30,
+        isFree: false,
+        featured: false,
+        capacity: 200,
+        tags: ["fotografie", "urban", "artă"],
+        shortDescription:
+          "Fotografii ale vieții urbane surprinse de artiști locali și internaționali.",
+        shortDescriptionEn:
+          "Urban life captured by local and international photographers.",
+        longDescription:
+          "Expoziția reunește peste 100 de lucrări care surprind viața de zi cu zi în orașele lumii.",
+        longDescriptionEn:
+          "The exhibition brings together over 100 works depicting everyday life in cities around the world.",
+        imageUrl:
+          "https://images.pexels.com/photos/1034662/pexels-photo-1034662.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 9,
+        title: "Improvizație teatrală",
+        titleEn: "Theatre Improvisation Night",
+        city: "Brașov",
+        location: "Studio 9",
+        date: "2025-06-18",
+        time: "20:00",
+        category: "Teatru",
+        price: 45,
+        isFree: false,
+        featured: false,
+        capacity: 120,
+        tags: ["teatru", "improvizație", "comedie"],
+        shortDescription:
+          "Spectacol interactiv de improvizație, unde publicul propune situațiile.",
+        shortDescriptionEn:
+          "Interactive improv show where the audience proposes the situations.",
+        longDescription:
+          "Actorii construiesc pe loc scenarii pornind de la propunerile publicului. Niciun spectacol nu seamănă cu altul.",
+        longDescriptionEn:
+          "Actors build scenes on the spot, starting from the audience suggestions. No show is ever the same.",
+        imageUrl:
+          "https://images.pexels.com/photos/167404/pexels-photo-167404.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 10,
+        title: "Rock Night Open Air",
+        titleEn: "Rock Night Open Air",
+        city: "Timișoara",
+        location: "Piața Libertății",
+        date: "2025-07-15",
+        time: "19:00",
+        category: "Concert",
+        price: 90,
+        isFree: false,
+        featured: true,
+        capacity: 400,
+        tags: ["rock", "live", "festival"],
+        shortDescription:
+          "Trupe de rock românești și internaționale pe aceeași scenă.",
+        shortDescriptionEn:
+          "Romanian and international rock bands on the same stage.",
+        longDescription:
+          "O seară de rock intens, cu scene, lumini și efecte speciale.",
+        longDescriptionEn:
+          "An intense rock evening with big stages, lights and special effects.",
+        imageUrl:
+          "https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 11,
+        title: "Atelier de scris creativ",
+        titleEn: "Creative Writing Workshop",
+        city: "Craiova",
+        location: "Biblioteca Județeană",
+        date: "2025-06-30",
+        time: "17:30",
+        category: "Workshop",
+        price: 40,
+        isFree: false,
+        featured: false,
+        capacity: 40,
+        tags: ["workshop", "scris", "literatură"],
+        shortDescription:
+          "Atelier pentru pasionații de scris, cu exerciții practice.",
+        shortDescriptionEn:
+          "Workshop for writing enthusiasts, with practical exercises.",
+        longDescription:
+          "Descoperă tehnici de storytelling și primește feedback de la un autor publicat.",
+        longDescriptionEn:
+          "Discover storytelling techniques and get feedback from a published author.",
+        imageUrl:
+          "https://images.pexels.com/photos/261949/pexels-photo-261949.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 12,
+        title: "Festival de Jazz de Mare",
+        titleEn: "Sea Jazz Festival",
+        city: "Constanța",
+        location: "Plaja Modern",
+        date: "2025-08-20",
+        time: "18:00",
+        category: "Festival",
+        price: 110,
+        isFree: false,
+        featured: true,
+        capacity: 600,
+        tags: ["jazz", "mare", "festival"],
+        shortDescription:
+          "Trupe de jazz internaționale pe malul mării.",
+        shortDescriptionEn:
+          "International jazz bands on the seaside.",
+        longDescription:
+          "Seri de jazz la apus, baruri pe plajă și zonă de lounge.",
+        longDescriptionEn:
+          "Sunset jazz evenings, beach bars and lounge areas.",
+        imageUrl:
+          "https://images.pexels.com/photos/164938/pexels-photo-164938.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 13,
+        title: "Comic-Con Local Edition",
+        titleEn: "Comic-Con Local Edition",
+        city: "București",
+        location: "Romexpo",
+        date: "2025-09-05",
+        time: "10:00",
+        category: "Festival",
+        price: 120,
+        isFree: false,
+        featured: true,
+        capacity: 800,
+        tags: ["comic", "gaming", "cosplay"],
+        shortDescription:
+          "Conferință cu invitați din lumea benzilor desenate și gaming.",
+        shortDescriptionEn:
+          "Convention with guests from the comic and gaming world.",
+        longDescription:
+          "Paneluri, standuri de merch, zone de gaming și concurs de cosplay.",
+        longDescriptionEn:
+          "Panels, merch stands, gaming zones and a cosplay contest.",
+        imageUrl:
+          "https://images.pexels.com/photos/3756766/pexels-photo-3756766.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 14,
+        title: "Curs de fotografie de portret",
+        titleEn: "Portrait Photography Course",
+        city: "Cluj-Napoca",
+        location: "Hub Creativ",
+        date: "2025-07-08",
+        time: "18:30",
+        category: "Workshop",
+        price: 150,
+        isFree: false,
+        featured: false,
+        capacity: 25,
+        tags: ["fotografie", "workshop"],
+        shortDescription:
+          "Învăță cum să fotografiezi portrete profesioniste.",
+        shortDescriptionEn:
+          "Learn how to shoot professional portraits.",
+        longDescription:
+          "Teorie + practică cu modele, lumină de studio și editing basic.",
+        longDescriptionEn:
+          "Theory + hands-on practice with models, studio light and basic editing.",
+        imageUrl:
+          "https://images.pexels.com/photos/1666073/pexels-photo-1666073.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 15,
+        title: "Seară de poezie și muzică",
+        titleEn: "Poetry & Music Night",
+        city: "Iași",
+        location: "Cafeneaua Veche",
+        date: "2025-06-28",
+        time: "19:30",
+        category: "Altele",
+        price: 25,
+        isFree: false,
+        featured: false,
+        capacity: 60,
+        tags: ["poezie", "acustic"],
+        shortDescription:
+          "Lecturi de poezie contemporană acompaniate de chitară acustică.",
+        shortDescriptionEn:
+          "Readings of contemporary poetry accompanied by acoustic guitar.",
+        longDescription:
+          "Un eveniment intim pentru iubitorii de poezie și muzică live acustică.",
+        longDescriptionEn:
+          "An intimate event for lovers of poetry and acoustic live music.",
+        imageUrl:
+          "https://images.pexels.com/photos/164643/pexels-photo-164643.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 16,
+        title: "Seară de Stand-up Local",
+        titleEn: "Local Stand-up Night",
+        city: "Craiova",
+        location: "Pub Centrul Vechi",
+        date: "2025-07-12",
+        time: "20:30",
+        category: "Stand-up",
+        price: 40,
+        isFree: false,
+        featured: false,
+        capacity: 150,
+        tags: ["stand-up", "comedy"],
+        shortDescription:
+          "Comedanți locali într-un show plin de energie.",
+        shortDescriptionEn:
+          "Local comedians in a high-energy show.",
+        longDescription:
+          "O seară relaxată cu glume despre viața de zi cu zi, oraș și relații.",
+        longDescriptionEn:
+          "A relaxed evening with jokes about everyday life, the city and relationships.",
+        imageUrl:
+          "https://images.pexels.com/photos/167404/pexels-photo-167404.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 17,
+        title: "Open Air Cinema",
+        titleEn: "Open Air Cinema",
+        city: "Sibiu",
+        location: "Piața Mare",
+        date: "2025-07-22",
+        time: "21:30",
+        category: "Festival",
+        price: 0,
+        isFree: true,
+        featured: false,
+        capacity: 400,
+        tags: ["film", "outdoor"],
+        shortDescription:
+          "Proiecții de filme clasice în aer liber.",
+        shortDescriptionEn:
+          "Outdoor screenings of classic movies.",
+        longDescription:
+          "Seri de film sub cerul liber, cu scaune confortabile și popcorn.",
+        longDescriptionEn:
+          "Movie nights under the open sky, with comfy chairs and popcorn.",
+        imageUrl:
+          "https://images.pexels.com/photos/799137/pexels-photo-799137.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 18,
+        title: "Festival de teatru independent",
+        titleEn: "Independent Theatre Festival",
+        city: "București",
+        location: "Diverse spații alternative",
+        date: "2025-09-15",
+        time: "18:00",
+        category: "Festival",
+        price: 60,
+        isFree: false,
+        featured: false,
+        capacity: 300,
+        tags: ["teatru", "independent"],
+        shortDescription:
+          "Trupe independente de teatru din toată țara.",
+        shortDescriptionEn:
+          "Independent theatre troupes from all over the country.",
+        longDescription:
+          "Spectacole curajoase, texte contemporane și spații neconvenționale.",
+        longDescriptionEn:
+          "Bold performances, contemporary texts and unconventional spaces.",
+        imageUrl:
+          "https://images.pexels.com/photos/713149/pexels-photo-713149.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 19,
+        title: "Workshop de dans contemporan",
+        titleEn: "Contemporary Dance Workshop",
+        city: "Timișoara",
+        location: "Sala Studio",
+        date: "2025-06-27",
+        time: "18:00",
+        category: "Workshop",
+        price: 70,
+        isFree: false,
+        featured: false,
+        capacity: 40,
+        tags: ["dans", "workshop"],
+        shortDescription:
+          "Atelier de dans pentru nivel începător și intermediar.",
+        shortDescriptionEn:
+          "Dance workshop for beginner and intermediate level.",
+        longDescription:
+          "Învăță mișcări de bază, flow și improvizație ghidată.",
+        longDescriptionEn:
+          "Learn basic moves, flow and guided improvisation.",
+        imageUrl:
+          "https://images.pexels.com/photos/1820148/pexels-photo-1820148.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 20,
+        title: "Festival de Carte & Lectură",
+        titleEn: "Book & Reading Festival",
+        city: "Oradea",
+        location: "Cetatea Oradea",
+        date: "2025-09-01",
+        time: "10:00",
+        category: "Festival",
+        price: 30,
+        isFree: false,
+        featured: false,
+        capacity: 250,
+        tags: ["carte", "lectură"],
+        shortDescription:
+          "Târg de carte, lansări și discuții cu autori.",
+        shortDescriptionEn:
+          "Book fair, launches and talks with authors.",
+        longDescription:
+          "Zeci de edituri, spații de lectură și evenimente pentru copii.",
+        longDescriptionEn:
+          "Dozens of publishers, reading spaces and events for children.",
+        imageUrl:
+          "https://images.pexels.com/photos/46274/pexels-photo-46274.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 21,
+        title: "Seară de boardgames",
+        titleEn: "Board Games Night",
+        city: "Galați",
+        location: "Game Pub",
+        date: "2025-06-26",
+        time: "18:30",
+        category: "Altele",
+        price: 20,
+        isFree: false,
+        featured: false,
+        capacity: 80,
+        tags: ["boardgames", "social"],
+        shortDescription:
+          "Vino cu prietenii să jucați jocuri de societate.",
+        shortDescriptionEn:
+          "Bring your friends and play board games.",
+        longDescription:
+          "Colecție mare de boardgames și moderatori care te ajută să înveți regulile rapid.",
+        longDescriptionEn:
+          "A large collection of board games and hosts to help you learn the rules quickly.",
+        imageUrl:
+          "https://images.pexels.com/photos/279321/pexels-photo-279321.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 22,
+        title: "Expoziție de artă digitală",
+        titleEn: "Digital Art Exhibition",
+        city: "Cluj-Napoca",
+        location: "Galeria Future",
+        date: "2025-08-12",
+        time: "12:00",
+        category: "Expoziție",
+        price: 35,
+        isFree: false,
+        featured: false,
+        capacity: 150,
+        tags: ["artă", "digital"],
+        shortDescription:
+          "Instalații și proiecții de artă digitală.",
+        shortDescriptionEn:
+          "Installations and projections of digital art.",
+        longDescription:
+          "Experimentează artă generativă, animație și VR într-o expoziție imersivă.",
+        longDescriptionEn:
+          "Experience generative art, animation and VR in an immersive exhibition.",
+        imageUrl:
+          "https://images.pexels.com/photos/3404200/pexels-photo-3404200.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      },
+      {
+        id: 23,
+        title: "Concert acustic în parc",
+        titleEn: "Acoustic Park Concert",
+        city: "Craiova",
+        location: "Parcul Romanescu",
+        date: "2025-07-05",
+        time: "19:00",
+        category: "Concert",
+        price: 0,
+        isFree: true,
+        featured: false,
+        capacity: 300,
+        tags: ["acustic", "outdoor"],
+        shortDescription:
+          "Trupe locale cântă unplugged în parc.",
+        shortDescriptionEn:
+          "Local bands play unplugged in the park.",
+        longDescription:
+          "Atmosferă relaxată, pătură pe iarbă și muzică acustică.",
+        longDescriptionEn:
+          "Relaxed atmosphere, blankets on the grass and acoustic music.",
+        imageUrl:
+          "https://images.pexels.com/photos/167636/pexels-photo-167636.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        gallery: []
+      }
+    ];
+
+    /* imagini default pe categorie (fallback dacă un link pică) */
+    const defaultCategoryImages = {
+      "Concert":
+        "https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "Teatru":
+        "https://images.pexels.com/photos/167475/pexels-photo-167475.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "Stand-up":
+        "https://images.pexels.com/photos/1555016/pexels-photo-1555016.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "Expoziție":
+        "https://images.pexels.com/photos/707581/pexels-photo-707581.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "Festival":
+        "https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "Workshop":
+        "https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "Altele":
+        "https://images.pexels.com/photos/3404200/pexels-photo-3404200.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    };
+
+    const categoryLabels = {
+      "Concert": { ro: "Concert", en: "Concert" },
+      "Teatru": { ro: "Teatru", en: "Theatre" },
+      "Expoziție": { ro: "Expoziție", en: "Exhibition" },
+      "Stand-up": { ro: "Stand-up", en: "Stand-up" },
+      "Festival": { ro: "Festival", en: "Festival" },
+      "Workshop": { ro: "Workshop", en: "Workshop" },
+      "Altele": { ro: "Altele", en: "Other" }
+    };
+
+    function getCategoryLabel(cat) {
+      if (!categoryLabels[cat]) return cat;
+      return categoryLabels[cat][currentLang] || categoryLabels[cat].ro || cat;
+    }
+
+    const eventsListEl = document.getElementById("eventsList");
+    const favoritesGrid = document.getElementById("favoritesGrid");
+    const noResultsEl = document.getElementById("noResultsMsg");
+
+    const searchInput = document.getElementById("searchInput");
+    const cityFilter = document.getElementById("cityFilter");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const dateFilter = document.getElementById("dateFilter");
+    const clearFiltersBtn = document.getElementById("clearFilters");
+
+    const yearSpan = document.getElementById("yearSpan");
+
+    const detailsPanel = document.getElementById("detailsPanel");
+    const detailsPanelClose = document.getElementById("detailsPanelClose");
+    const dpImage = document.getElementById("dpImage");
+    const dpTitle = document.getElementById("dpTitle");
+    const dpMeta = document.getElementById("dpMeta");
+    const dpDesc = document.getElementById("dpDesc");
+    const dpGallery = document.getElementById("dpGallery");
+    const dpReviews = document.getElementById("dpReviews");
+    const dpRatingStars = document.getElementById("dpRatingStars");
+    const dpReviewInput = document.getElementById("dpReviewInput");
+    const dpAddReview = document.getElementById("dpAddReview");
+    const dpPrice = document.getElementById("dpPrice");
+    const dpSeats = document.getElementById("dpSeats");
+    const dpBuyTickets = document.getElementById("dpBuyTickets");
+    const dpReviewsTitle = document.getElementById("dpReviewsTitle");
+    const dpRatingLabel = document.getElementById("dpRatingLabel");
+    const dpPriceTitle = document.getElementById("dpPriceTitle");
+
+    const ticketsModal = document.getElementById("ticketsModal");
+    const ticketsClose = document.getElementById("ticketsClose");
+    const ticketsEventName = document.getElementById("ticketsEventName");
+    const ticketsEventPrice = document.getElementById("ticketsEventPrice");
+    const ticketQty = document.getElementById("ticketQty");
+    const ticketTotal = document.getElementById("ticketTotal");
+    const ticketsContinueBtn = document.getElementById("ticketsContinueBtn");
+    const ticketPriceLabel = document.getElementById("ticketPriceLabel");
+    const ticketQtyLabel = document.getElementById("ticketQtyLabel");
+    const ticketTotalLabel = document.getElementById("ticketTotalLabel");
+
+    const qrModal = document.getElementById("qrModal");
+    const qrClose = document.getElementById("qrClose");
+    const qrEventTitle = document.getElementById("qrEventTitle");
+    const qrEventInfo = document.getElementById("qrEventInfo");
+    const qrContainer = document.getElementById("qrContainer");
+
+    const aiToggle = document.getElementById("aiToggle");
+    const aiAssistant = document.getElementById("aiAssistant");
+    const aiMessages = document.getElementById("aiAssistantMessages");
+    const aiInput = document.getElementById("aiInputField");
+    const aiSendBtn = document.getElementById("aiSendBtn");
+
+    const notificationsWrapper = document.getElementById("notificationsWrapper");
+    const organizersGrid = document.getElementById("organizersGrid");
+
+    const langToggle = document.getElementById("langToggle");
+
+    let favorites = JSON.parse(localStorage.getItem("lvFavorites") || "[]");
+    let reviews = JSON.parse(localStorage.getItem("lvReviews") || "{}");
+    let ratings = JSON.parse(localStorage.getItem("lvRatings") || "{}");
+    let seatsState = JSON.parse(localStorage.getItem("lvSeats") || "{}");
+    let currentLang = localStorage.getItem("lvLang") || "ro";
+
+    let filteredEvents = [...eventsData];
+    let currentEvent = null;
+    let ticketsEvent = null;
+
+    const organizers = [
+      { name: "ArtMotion", city: "București", events: 20 },
+      { name: "LiveCulture", city: "Cluj-Napoca", events: 15 },
+      { name: "UrbanFestival", city: "Timișoara", events: 18 }
+    ];
+
+    /* --- I18N --- */
+    const i18n = {
+      ro: {
+        nav_events: "Evenimente",
+        nav_favorites: "Favorite",
+        nav_organizers: "Organizatori",
+        nav_contact: "Contact",
+        hero_title: "Descoperă vibe-ul orașului tău",
+        hero_subtitle:
+          "Concerte, teatru, expoziții, festivaluri și multe altele. Tot ce se întâmplă în jurul tău, într-un singur loc.",
+        hero_button: "Vezi evenimentele",
+        hero_badge: "Weekend Highlights",
+        hero_highlight_subtitle: "Vezi ce se întâmplă în următoarele zile în orașul tău.",
+        section_events_title: "Evenimente de cultură & entertainment",
+        section_events_sub: "Alege orașul, categoria sau caută ceva anume.",
+        section_fav_title: "Evenimente preferate",
+        section_fav_sub: "Evenimentele pe care le-ai salvat cu inimioara.",
+        section_org_title: "Organizatori",
+        section_org_sub: "Secțiune cu câțiva organizatori de evenimente.",
+        section_contact_title: "Contact",
+        section_contact_sub:
+          "Dacă ai idei sau vrei să listezi evenimente reale în LocalVibe.",
+        contact_demo_note:
+          " ",
+        search_label: "Căutare",
+        search_placeholder: "Ex: concert, teatru, expoziție...",
+        city_label: "Oraș",
+        city_all_option: "Toate orașele",
+        category_label: "Categorie",
+        cat_all_option: "Toate",
+        cat_concert: "Concerte",
+        cat_theatre: "Teatru",
+        cat_expo: "Expoziții",
+        cat_standup: "Stand-up",
+        cat_festival: "Festival",
+        cat_workshop: "Workshop",
+        date_label: "Dată",
+        reset_filters: "Resetează filtrele",
+        price_label: "Tarif",
+        free_entry: "Intrare liberă",
+        seats_available: "Locuri disponibile",
+        recommended_badge: "Recomandat",
+        details_btn: "Detalii",
+        buy_tickets_btn: "Cumpără bilete",
+        favorites_empty: "Nu ai salvat încă niciun eveniment.",
+        no_results_filters: "Nu am găsit evenimente pentru filtrele alese.",
+        reviews_title: "Recenzii",
+        rating_label: "Rating:",
+        review_placeholder: "Adaugă o recenzie…",
+        add_review_btn: "Trimite recenzia",
+        price_title: "Preț",
+        reviews_empty: "Nu există recenzii încă. Fii primul care scrie una!",
+        rating_thanks: "Mulțumim pentru rating!",
+        review_added: "Recenzia a fost adăugată!",
+        no_seats_left: "Nu mai sunt locuri disponibile la acest eveniment.",
+        not_enough_seats: "Nu mai sunt suficiente locuri disponibile.",
+        ticket_price_label: "Preț bilet:",
+        ticket_qty_label: "Număr bilete",
+        ticket_total_label: "Total:",
+        generate_ticket_btn: "Generează biletul (QR)",
+        ai_placeholder: "Întreabă-mă ceva...",
+        ai_send_btn: "Trimite"
+      },
+      en: {
+        nav_events: "Events",
+        nav_favorites: "Favorites",
+        nav_organizers: "Organizers",
+        nav_contact: "Contact",
+        hero_title: "Discover your city's vibe",
+        hero_subtitle:
+          "Concerts, theatre, exhibitions, festivals and more. Everything happening around you in one place.",
+        hero_button: "Browse events",
+        hero_badge: "Weekend Highlights",
+        hero_highlight_subtitle: "See what's happening in your city in the next days.",
+        section_events_title: "Culture & entertainment events",
+        section_events_sub: "Pick a city, a category or search for something specific.",
+        section_fav_title: "Favorite events",
+        section_fav_sub: "Events you've saved with the heart button.",
+        section_org_title: "Organizers",
+        section_org_sub: "Section with a few event organizers.",
+        section_contact_title: "Contact",
+        section_contact_sub:
+          "If you have ideas or want to list real events in LocalVibe.",
+        contact_demo_note:
+          " ",
+        search_label: "Search",
+        search_placeholder: "Eg: concert, theatre, exhibition...",
+        city_label: "City",
+        city_all_option: "All cities",
+        category_label: "Category",
+        cat_all_option: "All",
+        cat_concert: "Concerts",
+        cat_theatre: "Theatre",
+        cat_expo: "Exhibitions",
+        cat_standup: "Stand-up",
+        cat_festival: "Festival",
+        cat_workshop: "Workshop",
+        date_label: "Date",
+        reset_filters: "Reset filters",
+        price_label: "Price",
+        free_entry: "Free entry",
+        seats_available: "Seats available",
+        recommended_badge: "Featured",
+        details_btn: "Details",
+        buy_tickets_btn: "Buy tickets",
+        favorites_empty: "You haven't saved any events yet.",
+        no_results_filters: "No events found for the selected filters.",
+        reviews_title: "Reviews",
+        rating_label: "Rating:",
+        review_placeholder: "Add a review…",
+        add_review_btn: "Submit review",
+        price_title: "Price",
+        reviews_empty: "No reviews yet. Be the first to write one!",
+        rating_thanks: "Thanks for your rating!",
+        review_added: "Your review has been added!",
+        no_seats_left: "There are no seats left for this event.",
+        not_enough_seats: "Not enough seats available.",
+        ticket_price_label: "Ticket price:",
+        ticket_qty_label: "Number of tickets",
+        ticket_total_label: "Total:",
+        generate_ticket_btn: "Generate ticket (QR)",
+        ai_placeholder: "Ask me something...",
+        ai_send_btn: "Send"
+      }
+    };
+
+    function t(key) {
+      return (i18n[currentLang] && i18n[currentLang][key]) || i18n.ro[key] || key;
+    }
+
+    function getEventTitle(ev) {
+      return currentLang === "en" && ev.titleEn ? ev.titleEn : ev.title;
+    }
+
+    function getShort(ev) {
+      return currentLang === "en" && ev.shortDescriptionEn
+        ? ev.shortDescriptionEn
+        : ev.shortDescription;
+    }
+
+    function getLong(ev) {
+      return currentLang === "en" && ev.longDescriptionEn
+        ? ev.longDescriptionEn
+        : ev.longDescription;
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = currentLang === "ro" ? "ro" : "en";
+      if (langToggle) {
+        langToggle.textContent = currentLang === "ro" ? "EN" : "RO";
+      }
+
+      // nav
+      document.getElementById("navEvents").textContent = t("nav_events");
+      document.getElementById("navFavorites").textContent = t("nav_favorites");
+      document.getElementById("navOrganizers").textContent = t("nav_organizers");
+      document.getElementById("navContact").textContent = t("nav_contact");
+
+      // hero
+      document.getElementById("heroTitle").textContent = t("hero_title");
+      document.getElementById("heroSubtitle").textContent = t("hero_subtitle");
+      document.getElementById("heroButton").textContent = t("hero_button");
+      document.getElementById("heroBadge").textContent = t("hero_badge");
+      document.getElementById("heroHighlightSubtitle").textContent =
+        t("hero_highlight_subtitle");
+
+      // sections
+      document.getElementById("eventsTitle").textContent = t("section_events_title");
+      document.getElementById("eventsSubtitle").textContent = t("section_events_sub");
+      document.getElementById("favoritesTitle").textContent = t("section_fav_title");
+      document.getElementById("favoritesSubtitle").textContent = t("section_fav_sub");
+      document.getElementById("organizersTitle").textContent = t("section_org_title");
+      document.getElementById("organizersSubtitle").textContent = t("section_org_sub");
+      document.getElementById("contactTitle").textContent = t("section_contact_title");
+      document.getElementById("contactSubtitle").textContent = t("section_contact_sub");
+      document.getElementById("contactDemoNote").textContent = t("contact_demo_note");
+
+      // filtre
+      document.getElementById("searchLabel").textContent = t("search_label");
+      searchInput.placeholder = t("search_placeholder");
+      document.getElementById("cityLabel").textContent = t("city_label");
+      document.getElementById("cityAllOption").textContent = t("city_all_option");
+      document.getElementById("categoryLabel").textContent = t("category_label");
+      document.getElementById("catAllOption").textContent = t("cat_all_option");
+      document.getElementById("catConcertOption").textContent = t("cat_concert");
+      document.getElementById("catTheatreOption").textContent = t("cat_theatre");
+      document.getElementById("catExpoOption").textContent = t("cat_expo");
+      document.getElementById("catStandupOption").textContent = t("cat_standup");
+      document.getElementById("catFestivalOption").textContent = t("cat_festival");
+      document.getElementById("catWorkshopOption").textContent = t("cat_workshop");
+      document.getElementById("dateLabel").textContent = t("date_label");
+      clearFiltersBtn.textContent = t("reset_filters");
+      noResultsEl.textContent = t("no_results_filters");
+
+      // details panel statice
+      dpReviewsTitle.textContent = t("reviews_title");
+      dpRatingLabel.textContent = t("rating_label");
+      dpReviewInput.placeholder = t("review_placeholder");
+      dpAddReview.textContent = t("add_review_btn");
+      dpPriceTitle.textContent = t("price_title");
+      dpBuyTickets.textContent = t("buy_tickets_btn");
+
+      // tickets modal
+      ticketPriceLabel.textContent = t("ticket_price_label");
+      ticketQtyLabel.textContent = t("ticket_qty_label");
+      ticketTotalLabel.textContent = t("ticket_total_label");
+      ticketsContinueBtn.textContent = t("generate_ticket_btn");
+
+      // AI
+      aiInput.placeholder = t("ai_placeholder");
+      aiSendBtn.textContent = t("ai_send_btn");
+    }
+
+    function getSeats(ev) {
+      if (typeof seatsState[ev.id] === "number") return seatsState[ev.id];
+      const base = typeof ev.capacity === "number" ? ev.capacity : 500;
+      seatsState[ev.id] = base;
+      localStorage.setItem("lvSeats", JSON.stringify(seatsState));
+      return seatsState[ev.id];
+    }
+
+    function setSeats(ev, value) {
+      seatsState[ev.id] = Math.max(0, value);
+      localStorage.setItem("lvSeats", JSON.stringify(seatsState));
+    }
+
+    function setDetailsImage(ev) {
+      const primary =
+        ev.imageUrl || defaultCategoryImages[ev.category] || defaultCategoryImages["Altele"];
+      const fallback =
+        defaultCategoryImages[ev.category] || defaultCategoryImages["Altele"];
+
+      dpImage.style.display = "block";
+      dpImage.src = primary;
+      dpImage.onerror = () => {
+        if (dpImage.src !== fallback) {
+          dpImage.src = fallback;
+        } else {
+          dpImage.style.display = "none";
+        }
+      };
+    }
+
+    function renderOrganizers() {
+      organizersGrid.innerHTML = "";
+      organizers.forEach(o => {
+        const card = document.createElement("div");
+        card.className = "organizer-card";
+        card.innerHTML = `
+          <h3>${o.name}</h3>
+          <p>📍 ${o.city}</p>
+          <p>Evenimente organizate: ${o.events}</p>
+        `;
+        organizersGrid.appendChild(card);
+      });
+    }
+
+    function notify(text) {
+      const n = document.createElement("div");
+      n.className = "lv-notification";
+      n.textContent = text;
+      notificationsWrapper.appendChild(n);
+      setTimeout(() => n.remove(), 3000);
+    }
+
+    function renderEvents(events) {
+      eventsListEl.innerHTML = "";
+
+      if (!events.length) {
+        noResultsEl.hidden = false;
+        noResultsEl.textContent = t("no_results_filters");
+        return;
+      }
+      noResultsEl.hidden = true;
+
+      events.forEach(ev => {
+        const card = document.createElement("article");
+        card.className = "lv-event-card";
+
+        const header = document.createElement("div");
+        header.className = "lv-event-header";
+        const title = document.createElement("h3");
+        title.className = "lv-event-title";
+        title.textContent = getEventTitle(ev);
+        const category = document.createElement("span");
+        category.className = "lv-event-category";
+        category.textContent = getCategoryLabel(ev.category);
+        header.append(title, category);
+
+        const meta = document.createElement("div");
+        meta.className = "lv-event-meta";
+        meta.innerHTML = `
+          <span>📅 ${ev.date} · ${ev.time}</span>
+          <span>📍 ${ev.location}</span>
+          <span>🏙 ${ev.city}</span>
+        `;
+
+        const desc = document.createElement("p");
+        desc.className = "lv-event-description";
+        desc.textContent = getShort(ev);
+
+        const footer = document.createElement("div");
+        footer.className = "lv-event-footer";
+
+        const priceWrapper = document.createElement("div");
+        priceWrapper.className = "lv-price-wrapper";
+
+        const price = document.createElement("div");
+        price.className = "lv-price" + (ev.isFree ? " lv-price--free" : "");
+        price.innerHTML = ev.isFree
+          ? `${t("price_label")}: <span>${t("free_entry")}</span>`
+          : `${t("price_label")}: <span>${ev.price} RON</span>`;
+
+        const seatsEl = document.createElement("div");
+        seatsEl.className = "lv-seats";
+        const seatsLeft = getSeats(ev);
+        seatsEl.textContent = `${t("seats_available")}: ${seatsLeft}`;
+
+        priceWrapper.append(price, seatsEl);
+
+        const actions = document.createElement("div");
+        actions.className = "lv-card-actions";
+
+        const detBtn = document.createElement("button");
+        detBtn.className = "lv-btn lv-btn-outline";
+        detBtn.textContent = t("details_btn");
+        detBtn.onclick = () => openDetails(ev);
+
+        const ticketBtn = document.createElement("button");
+        ticketBtn.className = "lv-btn lv-btn-primary";
+        ticketBtn.textContent = t("buy_tickets_btn");
+        ticketBtn.onclick = () => openTickets(ev);
+
+        const favBtn = document.createElement("button");
+        favBtn.className = "favorite-btn";
+        favBtn.innerHTML = `
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
+            2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81
+            14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55
+            11.54L12 21.35z" />
+          </svg>`;
+        if (favorites.includes(ev.id)) favBtn.classList.add("active");
+        favBtn.onclick = () => toggleFavorite(ev.id);
+
+        actions.append(detBtn, ticketBtn, favBtn);
+        footer.append(priceWrapper, actions);
+
+        if (ev.featured) {
+          const badge = document.createElement("span");
+          badge.className = "lv-badge-featured";
+          badge.textContent = t("recommended_badge");
+          card.appendChild(badge);
+        }
+
+        card.append(header, meta, desc, footer);
+        eventsListEl.appendChild(card);
+      });
+    }
+
+    function toggleFavorite(id) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+      } else {
+        favorites.push(id);
+      }
+      localStorage.setItem("lvFavorites", JSON.stringify(favorites));
+      renderEvents(filteredEvents);
+      renderFavorites();
+    }
+
+    function renderFavorites() {
+      favoritesGrid.innerHTML = "";
+      const favEvents = eventsData.filter(e => favorites.includes(e.id));
+      if (!favEvents.length) {
+        favoritesGrid.innerHTML =
+          `<p class='lv-no-results'>${t("favorites_empty")}</p>`;
+        return;
+      }
+      favEvents.forEach(ev => {
+        const card = document.createElement("article");
+        card.className = "lv-event-card";
+        const seatsLeft = getSeats(ev);
+        card.innerHTML = `
+          <h3 class="lv-event-title">${getEventTitle(ev)}</h3>
+          <div class="lv-event-meta">
+            <span>📅 ${ev.date} · ${ev.time}</span>
+            <span>📍 ${ev.location}</span>
+            <span>🏙 ${ev.city}</span>
+          </div>
+          <p class="lv-event-description">${getShort(ev)}</p>
+          <p class="lv-seats">${t("seats_available")}: ${seatsLeft}</p>
+        `;
+        const btn = document.createElement("button");
+        btn.className = "lv-btn lv-btn-outline";
+        btn.textContent = t("details_btn");
+        btn.onclick = () => openDetails(ev);
+        card.appendChild(btn);
+        favoritesGrid.appendChild(card);
+      });
+    }
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      const city = cityFilter.value;
+      const cat = categoryFilter.value;
+      const date = dateFilter.value;
+
+      filteredEvents = eventsData.filter(ev => {
+        if (city && ev.city !== city) return false;
+        if (cat && ev.category !== cat) return false;
+        if (date && ev.date !== date) return false;
+        if (q) {
+          const text = (
+            getEventTitle(ev) +
+            " " +
+            ev.location +
+            " " +
+            ev.city +
+            " " +
+            ev.category +
+            " " +
+            (getShort(ev) || "")
+          ).toLowerCase();
+          if (!text.includes(q)) return false;
+        }
+        return true;
+      });
+
+      renderEvents(filteredEvents);
+    }
+
+    searchInput.addEventListener("input", applyFilters);
+    cityFilter.addEventListener("change", applyFilters);
+    categoryFilter.addEventListener("change", applyFilters);
+    dateFilter.addEventListener("change", applyFilters);
+
+    clearFiltersBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      cityFilter.value = "";
+      categoryFilter.value = "";
+      dateFilter.value = "";
+      applyFilters();
+    });
+
+    /* DETAILS + RECENZII + RATING */
+    function openDetails(event) {
+      currentEvent = event;
+
+      setDetailsImage(event);
+
+      dpTitle.textContent = getEventTitle(event);
+      dpMeta.textContent = `${event.date} · ${event.time} | ${event.location} | ${event.city}`;
+      dpDesc.textContent = getLong(event);
+      dpPrice.textContent = event.isFree
+        ? t("free_entry")
+        : `${event.price} RON`;
+      const seatsLeft = getSeats(event);
+      dpSeats.textContent =
+        seatsLeft > 0
+          ? `${t("seats_available")}: ${seatsLeft}`
+          : `${t("seats_available")}: 0 (sold-out)`;
+
+      dpGallery.innerHTML = "";
+      (event.gallery || []).forEach(url => {
+        const img = document.createElement("img");
+        img.src = url;
+        dpGallery.appendChild(img);
+      });
+
+      renderEventReviews();
+      renderRatingStars();
+
+      dpBuyTickets.onclick = () => openTickets(event);
+
+      detailsPanel.classList.add("open");
+    }
+
+    detailsPanelClose.addEventListener("click", () =>
+      detailsPanel.classList.remove("open")
+    );
+
+    function getEventReviews(id) {
+      return reviews[id] || [];
+    }
+
+    function renderEventReviews() {
+      dpReviews.innerHTML = "";
+      const list = getEventReviews(currentEvent.id);
+      if (!list.length) {
+        dpReviews.innerHTML =
+          `<p class='lv-no-results'>${t("reviews_empty")}</p>`;
+        return;
+      }
+      list.forEach(r => {
+        const item = document.createElement("div");
+        item.className = "review-item";
+        item.innerHTML = `
+          <div class="r-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong>${r.user}</strong>
+            <span>${"⭐".repeat(r.stars)}</span>
+          </div>
+          <p>${r.text}</p>
+        `;
+        dpReviews.appendChild(item);
+      });
+    }
+
+    function renderRatingStars() {
+      const currentRating = ratings[currentEvent.id] || 0;
+      dpRatingStars.innerHTML = "";
+      for (let i = 1; i <= 5; i++) {
+        const svg = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "svg"
+        );
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.innerHTML =
+          '<path d="M12 .587l3.668 7.568L24 9.748l-6 5.848L19.335 24 12 19.897 4.665 24 6 15.596 0 9.748l8.332-1.593z"/>';
+        if (i <= currentRating) svg.classList.add("active");
+        svg.addEventListener("click", () => {
+          ratings[currentEvent.id] = i;
+          localStorage.setItem("lvRatings", JSON.stringify(ratings));
+          renderRatingStars();
+          notify(t("rating_thanks"));
+        });
+        dpRatingStars.appendChild(svg);
+      }
+    }
+
+    dpAddReview.addEventListener("click", () => {
+      if (!currentEvent) return;
+      const text = dpReviewInput.value.trim();
+      if (!text) return;
+      const stars = ratings[currentEvent.id] || 5;
+
+      if (!reviews[currentEvent.id]) reviews[currentEvent.id] = [];
+      reviews[currentEvent.id].unshift({
+        user: currentLang === "ro" ? "Anonim" : "Anonymous",
+        stars,
+        text
+      });
+
+      localStorage.setItem("lvReviews", JSON.stringify(reviews));
+      dpReviewInput.value = "";
+      renderEventReviews();
+      notify(t("review_added"));
+    });
+
+    /* Tickets + QR + locuri limitate */
+    function openTickets(event) {
+      ticketsEvent = event;
+      const available = getSeats(event);
+      if (available <= 0) {
+        notify(t("no_seats_left"));
+        return;
+      }
+
+      ticketsEventName.textContent = getEventTitle(event);
+      ticketsEventPrice.textContent = event.isFree
+        ? t("free_entry")
+        : `${event.price} RON`;
+      ticketQty.value = 1;
+      ticketQty.min = 1;
+      ticketQty.max = available;
+      updateTicketTotal();
+      ticketsModal.style.display = "flex";
+    }
+
+    function updateTicketTotal() {
+      if (!ticketsEvent) return;
+      const available = getSeats(ticketsEvent);
+      let qty = parseInt(ticketQty.value) || 1;
+      if (qty < 1) qty = 1;
+      if (qty > available) qty = available;
+      ticketQty.value = qty;
+      const total = ticketsEvent.isFree ? 0 : qty * ticketsEvent.price;
+      ticketTotal.textContent = `${total} RON`;
+    }
+
+    ticketQty.addEventListener("input", updateTicketTotal);
+
+    ticketsClose.addEventListener("click", () => {
+      ticketsModal.style.display = "none";
+    });
+
+    ticketsContinueBtn.addEventListener("click", () => {
+      const available = getSeats(ticketsEvent);
+      let qty = parseInt(ticketQty.value) || 1;
+      if (qty < 1) qty = 1;
+      if (qty > available) {
+        notify(t("not_enough_seats"));
+        updateTicketTotal();
+        return;
+      }
+
+      setSeats(ticketsEvent, available - qty);
+
+      renderEvents(filteredEvents);
+      renderFavorites();
+      if (currentEvent && currentEvent.id === ticketsEvent.id) {
+        const seatsLeft = getSeats(currentEvent);
+        dpSeats.textContent =
+          seatsLeft > 0
+            ? `${t("seats_available")}: ${seatsLeft}`
+            : `${t("seats_available")}: 0 (sold-out)`;
+      }
+
+      qrContainer.innerHTML = "";
+      new QRCode(qrContainer, {
+        text: `${getEventTitle(ticketsEvent)} | Bilete: ${qty} | Cod: ${Date.now()}`,
+        width: 200,
+        height: 200
+      });
+      qrEventTitle.textContent = getEventTitle(ticketsEvent);
+      qrEventInfo.textContent = `Bilete: ${qty} · ${ticketTotal.textContent}`;
+      ticketsModal.style.display = "none";
+      qrModal.style.display = "flex";
+    });
+
+    qrClose.addEventListener("click", () => {
+      qrModal.style.display = "none";
+    });
+
+    /* AI assistant simplu */
+    aiToggle.addEventListener("click", () => {
+      aiAssistant.classList.toggle("open");
+    });
+
+    aiSendBtn.addEventListener("click", handleAISend);
+    aiInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") handleAISend();
+    });
+
+    function addAIMessage(text, isUser) {
+      const msg = document.createElement("div");
+      msg.className = "ai-msg" + (isUser ? " user" : "");
+      msg.textContent = text;
+      aiMessages.appendChild(msg);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    function getAIResponse(text) {
+      const lower = text.toLowerCase();
+      if (lower.includes("concert")) {
+        const concert = eventsData.find(e => e.category === "Concert");
+        if (concert) {
+          if (currentLang === "ro") {
+            return `Îți recomand concertul "${getEventTitle(concert)}" în ${concert.city}, pe ${concert.date}.`;
+          }
+          return `I recommend the concert "${getEventTitle(concert)}" in ${concert.city}, on ${concert.date}.`;
+        }
+      }
+      if (
+        lower.includes("gratuit") ||
+        lower.includes("gratis") ||
+        lower.includes("free")
+      ) {
+        const freeEv = eventsData.find(e => e.isFree);
+        if (freeEv) {
+          if (currentLang === "ro") {
+            return `Eveniment gratuit: "${getEventTitle(freeEv)}" în ${freeEv.city}, pe ${freeEv.date}.`;
+          }
+          return `Free event: "${getEventTitle(freeEv)}" in ${freeEv.city}, on ${freeEv.date}.`;
+        }
+      }
+      if (
+        lower.includes("bilete") ||
+        lower.includes("ticket") ||
+        lower.includes("tickets")
+      ) {
+        return currentLang === "ro"
+          ? 'Poți cumpăra bilete apăsând pe „Cumpără bilete” din card sau din pagina de detalii a evenimentului.'
+          : 'You can buy tickets by clicking "Buy tickets" on the card or in the event details panel.';
+      }
+      const first = eventsData[0];
+      return currentLang === "ro"
+        ? `Îți pot sugera evenimente sau explica funcțiile platformei. De exemplu, încearcă "${getEventTitle(first)}" în ${first.city}.`
+        : `I can suggest events or explain how the platform works. For example, try "${getEventTitle(first)}" in ${first.city}.`;
+    }
+
+    function handleAISend() {
+      const text = aiInput.value.trim();
+      if (!text) return;
+      addAIMessage(text, true);
+      aiInput.value = "";
+      setTimeout(() => {
+        addAIMessage(getAIResponse(text), false);
+      }, 400);
+    }
+
+    /* Switch limbă */
+    langToggle.addEventListener("click", () => {
+      currentLang = currentLang === "ro" ? "en" : "ro";
+      localStorage.setItem("lvLang", currentLang);
+      applyTranslations();
+      renderEvents(filteredEvents);
+      renderFavorites();
+      if (currentEvent) {
+        openDetails(currentEvent);
+      }
+    });
+
+    function init() {
+      yearSpan.textContent = new Date().getFullYear();
+      filteredEvents = [...eventsData];
+      applyTranslations();
+      renderEvents(filteredEvents);
+      renderFavorites();
+      renderOrganizers();
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+<script>
+
+// aici ai deja alte funcții ale site-ului tău (NU le ștergi)
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".wh-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const id = Number(card.dataset.eventId);
+
+      const ev = eventsData.find(e => e.id === id);
+
+      if (!ev) {
+        console.error("Evenimentul cu ID-ul", id, "nu există în eventsData.");
+        return;
+      }
+
+      openDetails(ev); // 🔥 AICI se deschide panoul detaliilor
+    });
+  });
+});
+
+</script>
+</body>
+</html>
